@@ -35,4 +35,41 @@ Predição de Óbito e Fatores de Risco em Pacientes com SRAG.
 
 ## 📈 Resultados Comparativos
 
-| Métrica | Modelo V1 (Limiar 0.50) | Modelo V2 (Limiar 0.
+| Métrica | Modelo V1 (Limiar 0.50) | Modelo V2 (Limiar 0.60) |
+| :--- | :---: | :---: |
+| **AUC-ROC** | 0,79 | - |
+| **Acurácia** | 73% | 78% (+5%) |
+| **Recordação (Óbito)** | 72% | 61% (-11%) |
+| **Precisão (Óbito)** | 31% | 35% (+4%) |
+| **Falsos Positivos** | - | Redução de 583 casos |
+
+**Conclusão:** O modelo V2 demonstrou melhor equilíbrio entre sensibilidade e especificidade, sendo mais adequado para aplicação clínica ao reduzir alarmes falsos sem comprometer significativamente a detecção de casos graves.
+
+---
+
+## 🛠️ Stack Tecnológica
+* Python 3.x
+* Pandas
+* Scikit-learn
+* Matplotlib / Seaborn
+
+---
+
+## 🚀 Configuração do Ambiente Virtual
+
+### 1. Criar o ambiente virtual
+No terminal, navegue até a pasta do projeto e execute:
+* **Windows:** `python -m venv venv`
+* **Linux/Mac:** `python3 -m venv venv`
+
+### 2. Ativar o ambiente virtual
+* **Windows (CMD):** `venv\Scripts\activate`
+* **Windows (PowerShell):** `.\venv\Scripts\Activate.ps1`
+* **Linux/Mac:** `source venv/bin/activate`
+
+> **Nota:** Quando o ambiente estiver ativado, você verá `(venv)` no início da linha do terminal.
+
+### 3. Instalar Dependências
+Com o ambiente virtual ativado, execute:
+```bash
+pip install -r requirements.txt
