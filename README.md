@@ -1,6 +1,6 @@
 # 🏥 modelo-preditivo-SRAG
 
-**Projeto Final - Predição de Óbito em Pacientes com SRAG**
+**Projeto - Predição de Óbito em Pacientes com SRAG**
 
 ## 👥 Integrantes do Grupo
 * Pedro Medeiros
@@ -25,21 +25,23 @@ Predição de Óbito e Fatores de Risco em Pacientes com SRAG.
 ---
 
 ## ⚙️ Metodologia
-1. **Coleta e Unificação:** Integração de 6 bases anuais (2013-2018) do INFLUD, tratando codificação `latin1` e separadores específicos do DataSUS.
-2. **Seleção de Variáveis:** Filtro de variáveis em 4 grupos: Demográficas, Sintomas, Comorbidades e Desfecho.
-3. **Limpeza de Dados:** Remoção de nulos, conversão de formato de idade e criação da variável alvo binária `OBITO`.
-4. **Pré-processamento:** Padronização de variáveis, One-Hot Encoding para sexo, imputação de mediana e escalonamento com `StandardScaler`.
-5. **Modelagem:** Algoritmo Regressão Logística com `class_weight='balanced'`. Divisão 70% treino / 30% teste.
+1. **Coleta e Unificação:** Integração de 6 bases anuais (2013-2018) do INFLUD, tratando de codificação `latin1` e separadores específicos do DataSUS.
+2. **Seleção de Variáveis:** Filtro de variáveis relevantes em 4 grupos: Demográficas (idade, sexo, UF), Sintomas respiratórios (febre, vômito, dispneia), Comorbidades (cardiopatia, pneumopatia, obesidade) e Desfecho (cura ou óbito).
+3. **Limpeza de Dados:** Remoção de colunas com 100% de valores nulos, conversão do formato codificado de idade, filtro de casos com desfecho definido e criação da variável alvo binária `OBITO`.
+4. **Pré-processamento:** Padronização de variáveis dicotômicas, codificação *one-hot* para sexo, imputação de valores ausentes na idade com mediana e escalonamento de features com `StandardScaler`.
+5. **Modelagem:** Algoritmo Regressão Logística com `class_weight='balanced'`. Divisão dos Dados: 70% treino / 30% teste (estratificada).
 
 ---
 
 ## 📈 Resultados
-* **Modelo V1 (Limiar 0.50):** AUC-ROC: 0,79 | Acurácia: 73% | Recall (Óbito): 72%.
-* **Modelo V2 (Limiar 0.60):** Acurácia: 78% | Redução de 583 Falsos Positivos, demonstrando melhor equilíbrio para aplicação clínica.
+* **Modelo V1 (Limiar padrão 0.50):** AUC-ROC: 0,79 | Acurácia: 73% | Recordação (Óbito): 72% | Precisão (Óbito): 31%.
+* **Modelo V2 (Limiar ajustado 0.60):** Acurácia: 78% (+5%) | Recordação (Óbito): 61% (-11%) | Precisão (Óbito): 35% (+4%) | Redução de Falsos Positivos: 583 casos.
+
+**Conclusão:** O modelo V2 demonstrou melhor equilíbrio entre sensibilidade e especificidade, sendo mais adequado para aplicação clínica ao reduzir alarmes falsos sem comprometer significativamente a detecção de casos graves.
 
 ---
 
-## 🛠️ Stack Tecnológica
+## 🛠️ Stack Tecnológica (Ferramentas)
 * Python 3.x
 * Pandas
 * Scikit-learn
@@ -51,7 +53,17 @@ Predição de Óbito e Fatores de Risco em Pacientes com SRAG.
 
 ### 1. Criar o ambiente virtual
 No terminal, navegue até a pasta do projeto e execute:
+* **Windows:** `python -m venv venv`
+* **Linux/Mac:** `python3 -m venv venv`
 
-**Windows:**
+### 2. Ativar o ambiente virtual
+* **Windows (CMD):** `venv\Scripts\activate`
+* **Windows (PowerShell):** `.\venv\Scripts\Activate.ps1`
+* **Linux/Mac:** `source venv/bin/activate`
+
+> **Nota:** Quando o ambiente estiver ativado, você verá `(venv)` no início da linha do terminal.
+
+### 3. Instalar Dependências
+Com o ambiente virtual ativado, execute:
 ```bash
-python -m venv venv
+pip install -r requirements.txt
