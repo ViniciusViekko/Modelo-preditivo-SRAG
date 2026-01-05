@@ -1,6 +1,6 @@
 # 🏥 modelo-preditivo-SRAG
 
-**Projeto Final - Predição de Óbito em Pacientes com SRAG**
+**Projeto - Predição de Óbito em Pacientes com SRAG**
 
 ## 👥 Integrantes do Grupo
 * Pedro Medeiros
